@@ -2,8 +2,10 @@ import { ArrowUpRight } from "lucide-react";
 
 import { ButtonLink } from "@/components/site/button-link";
 import { Container } from "@/components/site/container";
-import { FeaturedProjectCard, ProjectCard } from "@/components/site/project-card";
-import { Reveal } from "@/components/site/reveal";
+import {
+  FeaturedProjectCard,
+  ProjectCard,
+} from "@/components/site/project-card";
 import { SectionHeading } from "@/components/site/section-heading";
 import { projects, socials } from "@/data/portfolio";
 
@@ -17,60 +19,55 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="scroll-mt-20 border-b border-border py-20 md:py-28"
+      className="scroll-mt-20 border-b border-border py-16 md:py-24"
     >
       <Container>
         <SectionHeading
-          index="03"
-          label="projects"
           title="Things I've built"
           titleId="projects-title"
           description="Things I've built to test ideas, learn new tools, and gain hands-on experience with modern backend and frontend stacks."
         />
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           {featured.map((project) => (
-            <Reveal key={project.slug} className="md:col-span-2">
-              <FeaturedProjectCard project={project} />
-            </Reveal>
+            <FeaturedProjectCard
+              key={project.slug}
+              project={project}
+              className="md:col-span-2"
+            />
           ))}
 
-          {rest.map((project, index) => (
-            <Reveal key={project.slug} delay={index * 40} className="h-full">
-              <ProjectCard project={project} />
-            </Reveal>
+          {rest.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="mt-10 flex flex-wrap items-center gap-3">
           {githubUrl ? (
-            <div className="mt-8">
-              <ButtonLink
-                href={githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                variant="outline"
-                size="sm"
-                className="font-mono text-xs"
-              >
-                GitHub Repositories
-                <ArrowUpRight aria-hidden="true" />
-              </ButtonLink>
-            </div>
-          ) : null}
-          <div className="mt-8">
             <ButtonLink
-              href={"https://www.frontendmentor.io/profile/devronel?tab=solutions"}
+              href={githubUrl}
               target="_blank"
               rel="noreferrer"
               variant="outline"
               size="sm"
-              className="font-mono text-xs"
+              className="h-8 rounded-md px-3 text-sm"
             >
-              Frontend Mentor Solutions
+              GitHub Repositories
               <ArrowUpRight aria-hidden="true" />
             </ButtonLink>
-          </div>
+          ) : null}
+
+          <ButtonLink
+            href="https://www.frontendmentor.io/profile/devronel?tab=solutions"
+            target="_blank"
+            rel="noreferrer"
+            variant="outline"
+            size="sm"
+            className="h-8 rounded-md px-3 text-sm"
+          >
+            Frontend Mentor Solutions
+            <ArrowUpRight aria-hidden="true" />
+          </ButtonLink>
         </div>
       </Container>
     </section>

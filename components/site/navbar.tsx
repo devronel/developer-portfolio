@@ -1,27 +1,26 @@
-import { CommandMenu } from "@/components/site/command-menu";
 import { Container } from "@/components/site/container";
 import { MobileNav } from "@/components/site/mobile-nav";
 import { SiteNav } from "@/components/site/site-nav";
 import { ThemeToggle } from "@/components/site/theme-toggle";
+import { profile } from "@/data/portfolio";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <Container className="flex h-14 items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md">
+      <Container className="flex h-16 items-center justify-between gap-6">
         <a
           href="#top"
-          aria-label="Back to top"
-          className="font-mono text-sm font-medium tracking-tight"
+          className="text-sm font-medium tracking-tight transition-colors hover:text-primary"
         >
-          <span className="text-muted-foreground">~/</span>
-          rnl
-          <span className="text-primary">@</span>
-          <span className="text-muted-foreground">code</span>
+          {profile.name}
         </a>
 
-        <div className="flex items-center gap-2">
-          <SiteNav className="hidden lg:block" />
-          {/* <CommandMenu /> */}
+        <div className="flex items-center gap-1.5">
+          <SiteNav className="hidden md:block" />
+          <span
+            aria-hidden="true"
+            className="mx-1 hidden h-4 w-px bg-border md:block"
+          />
           <ThemeToggle />
           <MobileNav />
         </div>

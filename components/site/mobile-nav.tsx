@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "lucide-react";
+import { Download, Menu } from "lucide-react";
 import { useState } from "react";
 
 import { ButtonLink } from "@/components/site/button-link";
@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/sheet";
 import { hasResume, profile } from "@/data/portfolio";
 
-/** Nav menu for < lg screens. */
+/** Nav menu for < md screens. */
 export function MobileNav() {
   const [open, setOpen] = useState(false);
 
@@ -29,40 +29,42 @@ export function MobileNav() {
             variant="ghost"
             size="icon-sm"
             aria-label="Open navigation menu"
+            className="rounded-md md:hidden"
           />
         }
       >
         <Menu />
       </SheetTrigger>
 
-      <SheetContent side="right" showCloseButton={false}>
-        <SheetHeader>
-          <SheetTitle className="font-mono text-xs text-muted-foreground">
-            {profile.handle}@code
+      <SheetContent side="right" className="w-full sm:max-w-sm">
+        <SheetHeader className="border-b border-border px-6 py-5 pr-14">
+          <SheetTitle className="text-sm font-medium text-foreground">
+            {profile.name}
           </SheetTitle>
-          <SheetDescription className="sr-only">
-            Jump to a section of the page.
+          <SheetDescription className="text-sm text-muted-foreground">
+            {profile.role}
           </SheetDescription>
         </SheetHeader>
 
-        <div className="flex flex-col gap-6 px-4">
+        <div className="flex flex-col gap-6 overflow-y-auto px-6 py-6">
           <SiteNav orientation="column" onNavigate={() => setOpen(false)} />
           <StatusPill />
         </div>
 
-        <div className="mt-auto p-4">
-          {hasResume && (
+        {hasResume && (
+          <div className="mt-auto border-t border-border p-6">
             <ButtonLink
               href={profile.resumeUrl}
               download
               variant="outline"
-              size="sm"
-              className="w-full font-mono text-xs"
+              size="lg"
+              className="h-10 w-full rounded-md text-sm"
             >
+              <Download aria-hidden="true" />
               Download CV
             </ButtonLink>
-          )}
-        </div>
+          </div>
+        )}
       </SheetContent>
     </Sheet>
   );
