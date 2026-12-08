@@ -15,7 +15,7 @@ export interface NavItem {
 interface LinkData {
   id: number;
   label: string;
-  type: "source" | "live"
+  type: "source" | "live" | "case-study";
   source?: string;
 }
 
@@ -207,7 +207,24 @@ export const projects: Project[] = [
         source: "https://image-forge-lfoh.onrender.com/",
       }
     ]
-  }
+  },
+  {
+    // PLACEHOLDER: Replace this dummy project card with your real project details.
+    slug: "pspsim",
+    title: "Dummy Project Title",
+    summary:
+      "Dummy short description. Replace this with a one-line summary of the project.",
+    tags: ["Tag One", "Tag Two", "Tag Three"],
+    year: "2026",
+    links: [
+      {
+        id: 1,
+        label: "Case study",
+        type: "case-study",
+        source: "/case-study/pspsim",
+      },
+    ],
+  },
 ];
 
 

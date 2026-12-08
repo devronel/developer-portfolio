@@ -1,4 +1,4 @@
-import { ExternalLink, FolderGit2 } from "lucide-react";
+import { ArrowRight, ExternalLink, FolderGit2 } from "lucide-react";
 
 import { ButtonLink } from "@/components/site/button-link";
 import { WindowFrame } from "@/components/site/window-frame";
@@ -17,31 +17,46 @@ interface ProjectCardProps {
 }
 
 function ProjectLinks({ project }: ProjectCardProps) {
-
   return (
     <div className="flex items-center gap-1">
-      {project.links.map((item) => (
-        <ButtonLink
-          key={item.id}
-          href={item.source}
-          target="_blank"
-          rel="noreferrer"
-          variant="ghost"
-          size="xs"
-        >
-          {item.type === "source" ? (
-            <>
-              <FolderGit2 aria-hidden="true" />
+      {project.links.map((item) => {
+        if (item.type === "case-study") {
+          return (
+            <ButtonLink
+              key={item.id}
+              href={item.source}
+              variant="ghost"
+              size="xs"
+            >
               {item.label}
-            </>
-          ) : (
-            <>
-              <ExternalLink aria-hidden="true" />
-              Live
-            </>
-          )}
-        </ButtonLink>
-      ))}
+              <ArrowRight aria-hidden="true" />
+            </ButtonLink>
+          );
+        }
+
+        return (
+          <ButtonLink
+            key={item.id}
+            href={item.source}
+            target="_blank"
+            rel="noreferrer"
+            variant="ghost"
+            size="xs"
+          >
+            {item.type === "source" ? (
+              <>
+                <FolderGit2 aria-hidden="true" />
+                {item.label}
+              </>
+            ) : (
+              <>
+                <ExternalLink aria-hidden="true" />
+                Live
+              </>
+            )}
+          </ButtonLink>
+        );
+      })}
     </div>
   );
 }

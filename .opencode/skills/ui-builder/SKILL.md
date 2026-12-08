@@ -1,5 +1,5 @@
 ---
-name: portfolio-ui
+name: ui-builder
 description: Build and refine a professional, developer-themed portfolio UI with shadcn/ui, Tailwind CSS and React/Next.js. Use whenever the user mentions their portfolio, personal website, landing page, hero, projects section, about page, resume page, or wants a UI that looks like a programmer's site (terminal, IDE, code-inspired, dark mode), even if they do not say "shadcn".
 license: MIT
 compatibility: opencode

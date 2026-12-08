@@ -19,7 +19,7 @@ export function SectionHeading({
   description,
 }: SectionHeadingProps) {
   return (
-    <div className="mb-10 md:mb-14">
+    <div className="mb-5">
       <p className="font-mono text-xs text-muted-foreground">
         <span className="text-primary">{"//"}</span> {index}. {label}
       </p>

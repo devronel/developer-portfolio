@@ -22,7 +22,7 @@ import { WindowFrame } from "@/components/site/window-frame";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title: "Realholmes Property Platform — Case Study",
+  title: "Realholmes Property Platform - Case Study",
   description:
     "A case study of my backend contributions to the Realholmes Property Platform, a team-built real estate application using the TALL stack.",
   alternates: { canonical: "/case-study" },
