@@ -38,7 +38,7 @@ export function SiteNav({
           return (
             <li key={item.href}>
               <a
-                href={item.href}
+                href={"/" + item.href}
                 onClick={onNavigate}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(

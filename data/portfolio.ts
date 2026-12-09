@@ -145,6 +145,28 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    slug: "pspsim",
+    title: "PSPSim",
+    summary: "A sandbox payment provider with API keys, hosted checkout, and signed webhooks, built to test payment flows without real money.",
+    tags: ["Java", "SpringBoot", "MySQL", "Rest API", "Thymeleaf"],
+    year: "2026",
+    featured: true,
+    links: [
+      {
+        id: 1,
+        label: "Backend Repository",
+        type: "source",
+        source: "https://github.com/devronel/pspsim",
+      },
+      {
+        id: 2,
+        label: "Case Study",
+        type: "case-study",
+        source: "/case-study/pspsim",
+      }
+    ]
+  },
+  {
     slug: "kartify-ecommerce-application",
     title: "Kartify",
     summary: "An e-commerce application featuring product browsing, shopping cart management, and order processing.",
@@ -154,7 +176,7 @@ export const projects: Project[] = [
     links: [
       {
         id: 1,
-        label: "Frontend Repository",
+        label: "Storefront Repository",
         type: "source",
         source: "https://github.com/devronel/kartify",
       },
@@ -207,24 +229,7 @@ export const projects: Project[] = [
         source: "https://image-forge-lfoh.onrender.com/",
       }
     ]
-  },
-  {
-    // PLACEHOLDER: Replace this dummy project card with your real project details.
-    slug: "pspsim",
-    title: "Dummy Project Title",
-    summary:
-      "Dummy short description. Replace this with a one-line summary of the project.",
-    tags: ["Tag One", "Tag Two", "Tag Three"],
-    year: "2026",
-    links: [
-      {
-        id: 1,
-        label: "Case study",
-        type: "case-study",
-        source: "/case-study/pspsim",
-      },
-    ],
-  },
+  }
 ];
 
 
