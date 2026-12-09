@@ -735,10 +735,10 @@ export default function PspsimCaseStudyPage() {
                     <pre>
                       <code>
                         {[
-                          'curl -X POST http://localhost:8081/api/payments \\',
-                          '  -H "Authorization: Bearer sk_Zk3m9Qw..." \\',
+                          'curl -X POST http://localhost:8081/api/payment \\',
+                          '  -H "X-API-KEY: sk_Zk3m9Qw..." \\',
                           '  -H "Content-Type: application/json" \\',
-                          '  -H "Idempotency-Key: <random-char>" \\',
+                          '  -H "Idempotency-Key: order-123" \\',
                           '  -d \'{"amount":10000,"currency":"PHP","successUrl":"https://example.com/ok"}\'',
                         ].join('\n')}
                       </code>
