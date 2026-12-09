@@ -756,7 +756,7 @@ export default function PspsimCaseStudyPage() {
                         "status": "PENDING",
                         "amount": 10000,
                         "currency": "PHP",
-                        "checkoutUrl": "http://localhost:8080/checkout/pay_8f3k29xqLm4Tz1vB"
+                        "checkoutUrl": "http://localhost:8081/checkout/pay_8f3k29xqLm4Tz1vB"
                       }, null, 2
                     )}</code></pre>
                   </WindowFrame>
@@ -771,7 +771,7 @@ export default function PspsimCaseStudyPage() {
             </Reveal>
             <div className="mt-6">
               <p className="text-sm">Lost your key? The seeder only runs when the database is empty. Drop the database and start the app again to get a new one.</p>
-              <p className="text-sm">Full setup and API docs: <a href="https://github.com/devronel/pspsim" className="font-mono text-sm underline">PSPSim Repository</a></p>
+              <p className="text-sm">Full setup and API docs: <a href="https://github.com/devronel/pspsim" target="_blank" className="font-mono text-sm underline">PSPSim Repository</a></p>
             </div>
           </div>
         </Container>
