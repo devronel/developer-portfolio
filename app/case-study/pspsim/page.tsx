@@ -221,7 +221,7 @@ npm run dev`,
 };
 
 const usage = {
-  paragraph: "I'm integrating PSPSim into my e-commerce store behind a provider neutral payment interface, with an adapter translating it into each provider's format. The test is that switching from PayMongo to PSPSim should need only a configuration change."
+  paragraph: `I'm using PSPSim as the payment provider simulation in my own e-commerce store to simulate payment without limit. The store talks to payments through a contract, a fixed set of methods like "process a payment". Each provider, such as PayMongo and PSPSim, has its own code that follows that contract. This means I can switch from PayMongo to PSPSim by changing one configuration setting, without changing the rest of the store.`
 };
 
 const results = {
@@ -241,16 +241,19 @@ const results = {
     label: "PSPSim Demo Video",
     note: "This is Demo video of my e-commerce project that use PSPSim as its payment service provider",
     linkLabel: "Watch demo",
-    href: "#",
+    href: "/case-study/pspsim/PSPSim_Integration_Demo.mp4",
   },
 };
 
 const nextSteps = [
-  "Dummy next step item. Replace with a real improvement1."
+  "Automated tests for idempotency, double-pay protection, and expiry",
+  "Merchant onboarding: signup, login, and API key management",
+  "Retry after a decline, using a payment attempts table",
+  "Refunds for succeeded payments",
 ];
 
 const learnings = {
-  paragraph: "Payment systems are mostly about handling failure: duplicates, retries, races and unclear states. I learned to design with diagrams first, to put security decisions in the structure instead of in individual endpoints, and to scope a first version on purpose and document the trade-offs honestly."
+  paragraph: "Building PSPSim taught me that payment systems are mostly about what happens when things go wrong. Requests get retried, users double-click, and servers crash halfway through an update, and each of those can mean charging someone twice or losing a payment. I learned to design for those cases first, to put security rules in the structure of the system instead of in individual endpoints, and to scope a first version deliberately and document its trade-offs honestly."
 };
 
 /* -------------------------------------------------------------------------- */
@@ -652,27 +655,124 @@ export default function PspsimCaseStudyPage() {
             title="Getting started"
             titleId="getting-started-title"
           />
-          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
             <Reveal>
               <ol className="space-y-4">
-                {gettingStarted.steps.map((step, index) => (
-                  <li key={step} className="flex gap-3 text-sm text-pretty text-muted-foreground">
-                    <span className="font-mono text-xs text-primary">
-                      {String(index + 1).padStart(2, "0")}
+                <li className="flex gap-3 text-sm text-pretty text-muted-foreground">
+                  <span className="font-mono text-primary">
+                    01
+                  </span>
+                  <p>Create an empty database named <span className="font-bold underline">pspsim</span></p>
+                </li>
+                <li className="flex gap-3 text-sm text-pretty text-muted-foreground">
+                  <span className="font-mono text-primary">
+                    02
+                  </span>
+                  <p>Set your database username and password in <span className="font-bold underline">application.yaml</span></p>
+                </li>
+                <li className="flex gap-3 text-sm text-pretty text-muted-foreground">
+                  <span className="font-mono text-primary">
+                    03
+                  </span>
+                  <p>Start the app:</p>
+                </li>
+                <li>
+                  <WindowFrame title="terminal" meta="">
+                    <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">
+                      <code>./mvnw spring-boot:run</code>
+                    </pre>
+                  </WindowFrame>
+                </li>
+                <li className="flex gap-3 text-sm text-pretty text-muted-foreground">
+                  <span className="font-mono text-primary">
+                    04
+                  </span>
+                  <p>On the first startup only, PSPSim creates a demo merchant and prints its API and Webhook key in the console:</p>
+                </li>
+                <li>
+                  <WindowFrame title="terminal" meta="">
+                    <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">
+                      <code>
+                        =========================================
+                      </code>
+                    </pre>
+                    <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">
+                      <code>
+                        PSPSim demo API key: sk_Zk3m9Qw...
+                      </code>
+                    </pre>
+                    <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">
+                      <code>
+                        PSPSim Demo Webhook Key: whsec_aZkds2e...
+                      </code>
+                    </pre>
+                    <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">
+                      <code>
+                        Copy it now. It will not be shown again.
+                      </code>
+                    </pre>
+                    <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">
+                      <code>
+                        =========================================
+                      </code>
+                    </pre>
+                  </WindowFrame>
+                  <p className="font-mono text-xs text-primary ml-2 mt-2 block">
+                    Note: 
+                    <span className="font-mono text-xs text-foreground ml-1">
+                      Only the key's hash is stored, so it can't be shown again, and restarting the app won't print it a second time.
                     </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
+                  </p>
+                </li>
+                <li className="flex gap-3 text-sm text-pretty text-muted-foreground">
+                  <span className="font-mono text-primary">
+                    05
+                  </span>
+                  <p>Create a payment with your key:</p>
+                </li>
+                <li>
+                  <WindowFrame title="terminal" meta="">
+                    <pre>
+                      <code>
+                        {[
+                          'curl -X POST http://localhost:8081/api/payments \\',
+                          '  -H "Authorization: Bearer sk_Zk3m9Qw..." \\',
+                          '  -H "Content-Type: application/json" \\',
+                          '  -H "Idempotency-Key: <random-char>" \\',
+                          '  -d \'{"amount":10000,"currency":"PHP","successUrl":"https://example.com/ok"}\'',
+                        ].join('\n')}
+                      </code>
+                    </pre>
+                  </WindowFrame>
+                  <p className="font-mono text-xs text-primary ml-2 mt-2 block">
+                    The response includes a checkoutUrl:
+                  </p>
+                </li>
+                <li>
+                  <WindowFrame title="terminal" meta="">
+                    <pre><code>{JSON.stringify(
+                      {
+                        "id": "pay_8f3k29xqLm4Tz1vB",
+                        "status": "PENDING",
+                        "amount": 10000,
+                        "currency": "PHP",
+                        "checkoutUrl": "http://localhost:8080/checkout/pay_8f3k29xqLm4Tz1vB"
+                      }, null, 2
+                    )}</code></pre>
+                  </WindowFrame>
+                </li>
+                <li className="flex items-start gap-3 text-sm text-muted-foreground">
+                  <p className="font-mono text-primary">
+                    06
+                  </p>
+                  <p>Open the <span className="text-foreground">checkoutUrl</span> in your browser and click Simulate success or Simulate failure. The payment status changes, and a webhook is queued for delivery.</p>
+                </li>
               </ol>
             </Reveal>
-
-            <Reveal delay={80}>
-              <WindowFrame title="terminal" meta="dummy commands">
-                <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">
-                  <code>{gettingStarted.code}</code>
-                </pre>
-              </WindowFrame>
-            </Reveal>
+            <div className="mt-6">
+              <p className="text-sm">Lost your key? The seeder only runs when the database is empty. Drop the database and start the app again to get a new one.</p>
+              <p className="text-sm">Full setup and API docs: <a href="https://github.com/devronel/pspsim" className="font-mono text-sm underline">PSPSim Repository</a></p>
+            </div>
           </div>
         </Container>
       </section>
@@ -713,7 +813,7 @@ export default function PspsimCaseStudyPage() {
           />
           <Reveal>
             <div className="overflow-x-auto border border-border">
-              <table className="w-full min-w-[480px] border-collapse text-left text-sm">
+              <table className="w-full min-w-120 border-collapse text-left text-sm">
                 <thead className="bg-muted/40">
                   <tr className="border-b border-border">
                     {results.columns.map((column) => (
@@ -755,6 +855,7 @@ export default function PspsimCaseStudyPage() {
                 </div>
                 <ButtonLink
                   href={results.demo.href}
+                  target="_blank"
                   variant="outline"
                   size="sm"
                   className="font-mono text-xs"
