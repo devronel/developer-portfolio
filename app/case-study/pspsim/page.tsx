@@ -62,9 +62,8 @@ const overview = {
 
 const problem = {
   paragraphs: [
-    `I wanted a payment provider I could plug into any project to test checkout flows. 
-    Real sandboxes make it hard to trigger failures on demand, and calling an API doesn't 
-    teach you what happens behind it. Building the provider myself meant making the decisions a real PSP has to make.`
+    `While building my e-commerce store, I used PayMongo to test my checkout flow. My account was deactivated after a long period with no real transactions. I could have opened a new account or switched to another provider, but I didn't want my testing to depend on an account that can be closed for being inactive, and I wanted to understand what happens behind a payment API.`,
+    `So I built my own payment provider simulator, one I control, with unlimited test payments. Building it meant making the decisions a real payment provider has to make.`
   ],
 };
 
